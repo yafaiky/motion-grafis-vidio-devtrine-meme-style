@@ -273,7 +273,7 @@ export const Scene06Repo2Vllm: React.FC = () => {
               style={{ padding: "14px 28px" }}
             />
             <MemeSticker
-              src="memes/ngejar_deadline.jpg"
+              src="memes/burnout.jpg"
               x={845}
               y={1335}
               w={245}

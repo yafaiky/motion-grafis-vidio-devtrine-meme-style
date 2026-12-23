@@ -251,11 +251,11 @@ export const Scene03Repo5CcSwitch: React.FC = () => {
               y={1175}
             />
             <MemeSticker
-              src="memes/sudah_siap_suits.jpg"
+              src="memes/admin.jpg"
               x={845}
               y={1350}
-              w={250}
-              h={250}
+              w={350}
+              h={350}
               at={342}
               rotate={3}
               backdropCircle

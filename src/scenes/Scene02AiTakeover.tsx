@@ -299,7 +299,7 @@ export const Scene02AiTakeover: React.FC = () => {
 
         {/* Full-Color Meme Cutout + Devtrine Cyan Backdrop Circle */}
         <MemeSticker
-          src="memes/kaget.jpg"
+          src="memes/hontoni.jpg"
           x={820}
           y={1395}
           w={245}
