@@ -143,8 +143,7 @@ export const Scene05ComedyPunchline: React.FC = () => {
 
         {/* Yellow Tilted Tape Badge Punchline */}
         <TiltedTapeBadge
-          text="BUTUH SOLUSI"
-          icon={<IconWrench size={22} color={C.obsidian} strokeWidth={2.4} />}
+          text="BUTUH SOLUSI!"
           x={745}
           y={750}
           at={104}
@@ -156,14 +155,13 @@ export const Scene05ComedyPunchline: React.FC = () => {
 
         {/* Meme Sticker */}
         <MemeSticker
-          src="memes/tertawa_terluka.jpg"
+          src="memes/satoru_speed.jpg"
           x={805}
           y={1360}
-          w={242}
-          h={242}
+          w={342}
+          h={342}
           at={106}
           rotate={-3}
-          rounded={18}
         />
 
         {/* Mascot Laughing */}
@@ -202,7 +200,7 @@ export const Scene05ComedyPunchline: React.FC = () => {
       <Sfx name="typing" at={12} volume={0.72} duration={48} />
       <Sfx name="meme_click" at={66} volume={0.85} />
       <Sfx name="funny_fail" at={72} volume={0.78} />
-      <Sfx name="meme_haha" at={106} volume={0.88} duration={42} />
+      <Sfx name="hahahaha" at={106} volume={0.88} duration={42} />
     </Background>
   );
 };
