@@ -2,7 +2,6 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT } from "../theme";
 import { autoBlink, easeOut, floatY, keys, lerp, shake, squash } from "../lib/anim";
-import { IconWrench } from "../components/Icons";
 import { Background } from "../components/Background";
 import { Camera } from "../components/Camera";
 import { DevtrineMascot } from "../components/DevtrineMascot";
