@@ -279,7 +279,7 @@ export const FloatingUiCard: React.FC<{
   );
 };
 
-/** Deterministic white UI card shatter explosion (reference video 00:04). */
+/** Lightweight GPU-composited white UI card shatter explosion (reference video 00:04). */
 export const ShatterExplosion: React.FC<{
   cx?: number;
   cy?: number;
@@ -287,27 +287,26 @@ export const ShatterExplosion: React.FC<{
   count?: number;
   duration?: number;
   zIndex?: number;
-}> = ({ cx = 540, cy = 1020, at, count = 16, duration = 34, zIndex = 34 }) => {
+}> = ({ cx = 540, cy = 1020, at, count = 10, duration = 28, zIndex = 26 }) => {
   const frame = useCurrentFrame();
   const t = frame - at;
   if (t < 0 || t > duration) return null;
 
-  const progress = t / duration;
-  const fade = lerp(frame, [at + duration * 0.55, at + duration], [1, 0], easeOut);
+  const progress = lerp(frame, [at, at + duration], [0, 1], easeOut);
+  const fade = lerp(frame, [at + duration * 0.45, at + duration], [1, 0], easeOut);
+  const accentColors = [C.gBlue, C.gRed, C.gYellow, "#E2E8F0"];
 
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex }}>
       {Array.from({ length: count }, (_, i) => {
-        const ang = (i / count) * Math.PI * 2 + (rand(i * 11) - 0.5) * 0.55;
-        const speed = 260 + rand(i * 7 + 3) * 430;
-        const vx = Math.cos(ang) * speed;
-        const vy = Math.sin(ang) * speed * 0.72 - 120;
-        const x = cx + vx * progress;
-        const y = cy + vy * progress + 520 * progress * progress;
-        const rot = (rand(i * 19) * 2 - 1) * 420 * progress;
-        const sw = 54 + rand(i * 5) * 86;
-        const sh = 30 + rand(i * 13) * 48;
-        const accentColors = [C.gBlue, C.gRed, C.gYellow, "#FFFFFF", "#FFFFFF"];
+        const ang = (i / count) * Math.PI * 2 + (rand(i * 11) - 0.5) * 0.5;
+        const speed = 220 + rand(i * 7 + 3) * 340;
+        const dx = Math.cos(ang) * speed * progress;
+        const dy = Math.sin(ang) * speed * 0.65 * progress - 90 * progress + 360 * progress * progress;
+        const rot = (rand(i * 19) * 2 - 1) * 280 * progress;
+        const sc = 1 - progress * 0.25;
+        const sw = 58 + rand(i * 5) * 76;
+        const sh = 32 + rand(i * 13) * 42;
         const stripCol = accentColors[i % accentColors.length];
 
         return (
@@ -315,17 +314,18 @@ export const ShatterExplosion: React.FC<{
             key={i}
             style={{
               position: "absolute",
-              left: x,
-              top: y,
+              left: cx,
+              top: cy,
               width: sw,
               height: sh,
               borderRadius: 6,
               backgroundColor: "#FFFFFF",
-              border: "1px solid rgba(15, 23, 42, 0.12)",
-              boxShadow: "0 14px 28px rgba(15, 23, 42, 0.16)",
-              transform: `translate(-50%, -50%) rotate(${rot.toFixed(1)}deg)`,
+              border: "1px solid rgba(15, 23, 42, 0.1)",
+              boxShadow: "0 6px 14px rgba(15, 23, 42, 0.12)",
+              transform: `translate(-50%, -50%) translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
               opacity: fade,
               overflow: "hidden",
+              willChange: "transform, opacity",
             }}
           >
             <div style={{ width: "100%", height: 5, backgroundColor: stripCol }} />

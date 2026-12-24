@@ -174,7 +174,7 @@ export const Scene01HookError: React.FC = () => {
             y={475}
             size={112}
             at={6}
-            blurPx={isError ? 0 : lerp(frame, [6, 30], [3, 0])}
+            opacity={isError ? 1 : lerp(frame, [6, 30], [0.55, 1])}
             status={isError ? "error" : "none"}
             statusAt={151}
             floatPhase={0.8}
@@ -188,7 +188,7 @@ export const Scene01HookError: React.FC = () => {
             y={475}
             size={112}
             at={10}
-            blurPx={isError ? 0 : lerp(frame, [10, 62], [3.5, 0])}
+            opacity={isError ? 1 : lerp(frame, [10, 62], [0.55, 1])}
             status={isError ? "error" : "none"}
             statusAt={153}
             floatPhase={1.9}
@@ -202,7 +202,7 @@ export const Scene01HookError: React.FC = () => {
             y={715}
             size={106}
             at={14}
-            blurPx={isError ? 0 : lerp(frame, [14, 78], [2.5, 0.6])}
+            opacity={isError ? 1 : lerp(frame, [14, 78], [0.55, 1])}
             status={isError ? "error" : "none"}
             statusAt={155}
             floatPhase={2.8}
@@ -216,7 +216,7 @@ export const Scene01HookError: React.FC = () => {
             y={715}
             size={106}
             at={18}
-            blurPx={isError ? 0 : lerp(frame, [18, 98], [3, 0])}
+            opacity={isError ? 1 : lerp(frame, [18, 98], [0.55, 1])}
             status={isError ? "error" : "none"}
             statusAt={157}
             floatPhase={3.6}
@@ -331,7 +331,7 @@ export const Scene01HookError: React.FC = () => {
           )}
 
           {/* Shatter Explosion of the Activity Card on Error */}
-          <ShatterExplosion cx={540} cy={1020} at={146} count={14} duration={32} zIndex={26} />
+          <ShatterExplosion cx={540} cy={1020} at={146} count={10} duration={28} zIndex={26} />
 
           {/* Error Status Pill after Shatter */}
           {isError && (

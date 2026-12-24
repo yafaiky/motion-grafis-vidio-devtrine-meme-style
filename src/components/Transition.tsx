@@ -60,7 +60,7 @@ export const BlinkWipe: React.FC = () => {
   );
 };
 
-/** RGB-split + slice displacement glitch overlay applied to children. */
+/** Lightweight GPU-composited glitch overlay (renders children once — zero DOM duplication). */
 export const Glitch: React.FC<{ start: number; duration?: number; children: React.ReactNode }> = ({
   start,
   duration = 10,
@@ -71,35 +71,41 @@ export const Glitch: React.FC<{ start: number; duration?: number; children: Reac
   const active = t >= 0 && t < duration;
   if (!active) return <AbsoluteFill>{children}</AbsoluteFill>;
   const k = 1 - t / duration;
-  const off = (rand(frame * 1.3) * 2 - 1) * 32 * k;
-  const slices = 6;
+  const dx = (rand(frame * 1.7) * 2 - 1) * 18 * k;
+  const dy = (rand(frame * 2.3) * 2 - 1) * 6 * k;
+  const bars = [
+    { top: 18, h: 24, col: C.gRed, op: 0.22 },
+    { top: 36, h: 42, col: C.cyan, op: 0.18 },
+    { top: 54, h: 18, col: "#FFFFFF", op: 0.3 },
+    { top: 68, h: 32, col: C.gRed, op: 0.2 },
+    { top: 82, h: 20, col: C.cyan, op: 0.22 },
+  ];
   return (
     <AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          transform: `translateX(${-off}px)`,
-          opacity: 0.7,
-          filter: "hue-rotate(160deg) saturate(2.5)",
-          mixBlendMode: "multiply",
-        }}
-      >
+      <AbsoluteFill style={{ transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)` }}>
         {children}
       </AbsoluteFill>
-      {Array.from({ length: slices }, (_, i) => {
-        const y0 = (i / slices) * 100;
-        const dx = (rand(frame * 7 + i) * 2 - 1) * 56 * k;
-        return (
-          <AbsoluteFill
-            key={i}
-            style={{
-              clipPath: `inset(${y0}% 0 ${100 - y0 - 100 / slices}% 0)`,
-              transform: `translateX(${dx}px)`,
-            }}
-          >
-            {children}
-          </AbsoluteFill>
-        );
-      })}
+      <AbsoluteFill style={{ pointerEvents: "none", zIndex: 72 }}>
+        {bars.map((b, i) => {
+          const shift = (rand(frame * 7 + i * 3) * 2 - 1) * 64 * k;
+          const yOff = (rand(frame * 5 + i) - 0.5) * 8;
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: `${b.top + yOff}%`,
+                height: b.h,
+                backgroundColor: b.col,
+                opacity: b.op * k,
+                transform: `translate3d(${shift.toFixed(1)}px, 0, 0)`,
+              }}
+            />
+          );
+        })}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
