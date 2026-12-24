@@ -43,7 +43,7 @@ const PRESETS: Record<Expression, Preset> = {
   curious: { top: 0.12, bottom: 0.04, pupil: 0.9, brow: { l: -14, r: 8, arch: 8 }, wingL: 16, wingR: -10 },
   shocked: { top: 0, bottom: 0, pupil: 0.48, brow: { l: -4, r: -4, arch: 24, y: -14 }, wingL: -28, wingR: 28 },
   confused: { top: 0.22, bottom: 0.08, pupil: 0.85, brow: { l: 14, r: -14, arch: -2 }, wingL: -12, wingR: 20 },
-  laughing: { top: 0.48, bottom: 0.45, pupil: 1, brow: { l: 2, r: 2, arch: 18 }, wingL: -22, wingR: 22 },
+  laughing: { top: 0.08, bottom: 0.44, pupil: 1.04, brow: { l: 2, r: 2, arch: 16, y: -4 }, wingL: -22, wingR: 22 },
   amazed: { top: 0, bottom: 0.08, pupil: 1.15, brow: { l: -4, r: -4, arch: 22, y: -10 }, wingL: -20, wingR: 20, pupilType: "star" },
   panic: { top: 0, bottom: 0, pupil: 0.42, brow: { l: 14, r: 14, arch: 20, y: -6 }, wingL: -36, wingR: 36 },
   annoyed: { top: 0.46, bottom: 0.1, pupil: 0.9, brow: { l: 6, r: 6, arch: -6 }, wingL: 12, wingR: 12 },
@@ -53,7 +53,7 @@ const PRESETS: Record<Expression, Preset> = {
   detective: { top: 0.28, bottom: 0.22, pupil: 0.82, brow: { l: -18, r: 10, arch: 6, y: -4 }, wingL: 10, wingR: -28 },
   salute: { top: 0.04, bottom: 0.18, pupil: 1.02, brow: { l: 6, r: -6, arch: 10, y: -4 }, wingL: 8, wingR: -48 },
   interrogated: { top: 0, bottom: 0, pupil: 0.38, brow: { l: 18, r: 18, arch: -14, y: -10 }, wingL: -46, wingR: 46 },
-  proud: { top: 0.5, bottom: 0.46, pupil: 1, brow: { l: -6, r: -6, arch: 20, y: -8 }, wingL: 24, wingR: -24 },
+  proud: { top: 0.04, bottom: 0.34, pupil: 0.96, brow: { l: -4, r: -4, arch: 16, y: -4 }, wingL: 24, wingR: -24 },
   deadpan: { top: 0.52, bottom: 0.05, pupil: 0.88, brow: { l: 0, r: 0, arch: 0, y: 8 }, wingL: 6, wingR: -6 },
 };
 
@@ -89,6 +89,7 @@ export type MascotProps = {
   frame?: number;
   opacity?: number;
   hideBrow?: boolean;
+  browColor?: string;
   shadow?: boolean;
 };
 
@@ -158,6 +159,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
   frame = 0,
   opacity = 1,
   hideBrow = false,
+  browColor,
   shadow = false,
 }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -236,7 +238,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
           {top > 0.001 && <path d={`M-90,-90 L90,-90 L90,${yT} Q0,${yT + 16 * (1 - top)} -90,${yT} Z`} fill={C.cyanLight} />}
           {bottom > 0.001 && <path d={`M-90,90 L90,90 L90,${yB} Q0,${yB - 34} -90,${yB} Z`} fill={C.cyanLight} />}
         </g>
-        {closed && <path d="M-44,12 Q0,-34 44,12" fill="none" stroke={C.charcoal} strokeWidth={7} strokeLinecap="round" />}
+        {closed && <path d="M-44,-8 Q0,30 44,-8" fill="none" stroke={C.charcoal} strokeWidth={8} strokeLinecap="round" />}
 
         {/* Blush cheeks (proud / happy / amazed) */}
         {(blush || expression === "proud") && (
@@ -249,9 +251,9 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
         {/* Eyebrow */}
         {brow && (
           <path
-            d={`M-44,${-126 + (brow.y ?? 0) + brow.l} Q0,${-126 + (brow.y ?? 0) - brow.arch} 44,${-126 + (brow.y ?? 0) + brow.r}`}
+            d={`M-44,${-112 + (brow.y ?? 0) + brow.l} Q0,${-112 + (brow.y ?? 0) - brow.arch} 44,${-112 + (brow.y ?? 0) + brow.r}`}
             fill="none"
-            stroke={C.charcoal}
+            stroke={browColor ?? C.charcoal}
             strokeWidth={7}
             strokeLinecap="round"
           />
@@ -369,7 +371,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
                   cx={side * (78 + t * 70)}
                   cy={-10 - Math.sin(t * Math.PI) * 40 + t * 30}
                   r={9 * (1 - t * 0.5)}
-                  fill="#7FD8F0"
+                  fill="#38BDF8"
                   opacity={tears * (1 - t)}
                 />
               );

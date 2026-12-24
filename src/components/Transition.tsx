@@ -41,15 +41,20 @@ export const BlinkWipe: React.FC = () => {
             position: "absolute",
             left: 0,
             right: 0,
-            top: edgeY - 1,
-            height: 2,
-            backgroundColor: C.cyan,
-            boxShadow: `0 0 18px ${C.cyan}`,
+            top: edgeY - 2,
+            height: 4,
+            display: "flex",
+            boxShadow: "0 0 22px rgba(66, 133, 244, 0.55)",
           }}
-        />
+        >
+          <div style={{ flex: 1, height: "100%", backgroundColor: C.gBlue }} />
+          <div style={{ flex: 1, height: "100%", backgroundColor: C.gRed }} />
+          <div style={{ flex: 1, height: "100%", backgroundColor: C.gYellow }} />
+          <div style={{ flex: 1, height: "100%", backgroundColor: C.gGreen }} />
+        </div>
       )}
       {flashOpacity > 0 && (
-        <AbsoluteFill style={{ backgroundColor: C.cyan, opacity: flashOpacity }} />
+        <AbsoluteFill style={{ backgroundColor: C.gBlue, opacity: flashOpacity * 0.65 }} />
       )}
     </AbsoluteFill>
   );

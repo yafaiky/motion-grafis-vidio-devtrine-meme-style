@@ -4,26 +4,28 @@ import timelineData from "./timeline-data.json";
 import { AUDIO, C } from "./theme";
 import { lerp } from "./lib/anim";
 import { BLINK_DURATION, BlinkWipe } from "./components/Transition";
-import { Scene01RecapHook } from "./scenes/Scene01RecapHook";
-import { Scene02AiTakeover } from "./scenes/Scene02AiTakeover";
-import { Scene03Repo5CcSwitch } from "./scenes/Scene03Repo5CcSwitch";
-import { Scene04Repo4Omarchy } from "./scenes/Scene04Repo4Omarchy";
-import { Scene05Repo3LlamaCpp } from "./scenes/Scene05Repo3LlamaCpp";
-import { Scene06Repo2Vllm } from "./scenes/Scene06Repo2Vllm";
-import { Scene07Repo1OpenClaw } from "./scenes/Scene07Repo1OpenClaw";
-import { Scene08RecapSummary } from "./scenes/Scene08RecapSummary";
-import { Scene09DevtrineOutro } from "./scenes/Scene09DevtrineOutro";
+import { Scene01HookError } from "./scenes/Scene01HookError";
+import { Scene02IncidentDate } from "./scenes/Scene02IncidentDate";
+import { Scene03AffectedServices } from "./scenes/Scene03AffectedServices";
+import { Scene04DowndetectorSpike } from "./scenes/Scene04DowndetectorSpike";
+import { Scene05ComedyPunchline } from "./scenes/Scene05ComedyPunchline";
+import { Scene06InvestigationKomdigi } from "./scenes/Scene06InvestigationKomdigi";
+import { Scene07TechnicalFactors } from "./scenes/Scene07TechnicalFactors";
+import { Scene08RecoveryTimeline } from "./scenes/Scene08RecoveryTimeline";
+import { Scene09EcosystemReflection } from "./scenes/Scene09EcosystemReflection";
+import { Scene10DevtrineOutro } from "./scenes/Scene10DevtrineOutro";
 
 const SCENE_COMPONENTS: Record<string, React.FC> = {
-  recapHook: Scene01RecapHook,
-  aiTakeover: Scene02AiTakeover,
-  repo5CcSwitch: Scene03Repo5CcSwitch,
-  repo4Omarchy: Scene04Repo4Omarchy,
-  repo3LlamaCpp: Scene05Repo3LlamaCpp,
-  repo2Vllm: Scene06Repo2Vllm,
-  repo1OpenClaw: Scene07Repo1OpenClaw,
-  recapSummary: Scene08RecapSummary,
-  devtrineOutro: Scene09DevtrineOutro,
+  hookError: Scene01HookError,
+  incidentDate: Scene02IncidentDate,
+  affectedServices: Scene03AffectedServices,
+  downdetectorSpike: Scene04DowndetectorSpike,
+  comedyPunchline: Scene05ComedyPunchline,
+  investigationKomdigi: Scene06InvestigationKomdigi,
+  technicalFactors: Scene07TechnicalFactors,
+  recoveryTimeline: Scene08RecoveryTimeline,
+  ecosystemReflection: Scene09EcosystemReflection,
+  devtrineOutro: Scene10DevtrineOutro,
 };
 
 let cursor = 0;
@@ -32,13 +34,13 @@ export const TIMELINE = timelineData.scenes.map((s) => {
   cursor += s.duration;
   return { ...s, from };
 });
-export const TOTAL_FRAMES = cursor; // 2685 frames = 89.50s @ 30fps
+export const TOTAL_FRAMES = cursor; // 2710 frames = 90.33s @ 30fps
 
 export const MainComposition: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: C.ghDark,
+        backgroundColor: C.studioDark,
         overflow: "hidden",
         WebkitFontSmoothing: "antialiased",
         textRendering: "geometricPrecision",
@@ -55,10 +57,10 @@ export const MainComposition: React.FC = () => {
         }}
       />
 
-      {/* Master Voice-Over (public/audio/vo/sync-voice.wav) */}
-      <Audio src={staticFile("audio/vo/sync-voice.wav")} volume={AUDIO.vo} />
+      {/* Master Voice-Over (public/audio/vo/sync-vo.wav) */}
+      <Audio src={staticFile("audio/vo/sync-vo.wav")} volume={AUDIO.vo} />
 
-      {/* 9 Modular GitHub 2026 Recap Scenes */}
+      {/* 10 Modular Google Down Scenes */}
       {TIMELINE.map((sc) => {
         const Comp = SCENE_COMPONENTS[sc.id];
         return (
@@ -68,7 +70,7 @@ export const MainComposition: React.FC = () => {
         );
       })}
 
-      {/* Signature Devtrine BlinkWipe Transitions in GitHub AI Violet + Emerald */}
+      {/* Signature Devtrine BlinkWipe Transitions with Google Chromatic Bar */}
       {TIMELINE.slice(1).map((sc) => (
         <Sequence
           key={`wipe-${sc.id}`}
@@ -89,15 +91,18 @@ export const MainComposition: React.FC = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "rgba(255, 255, 255, 0.92)",
-          boxShadow: "0 10px 26px rgba(0, 0, 0, 0.16)",
+          background: "rgba(255, 255, 255, 0.94)",
+          boxShadow: "0 10px 26px rgba(15, 23, 42, 0.14)",
           borderRadius: "50%",
           width: 60,
           height: 60,
           zIndex: 90,
         }}
       >
-        <Img src={staticFile("images/devtrine-logo-removebg.png")} style={{ width: 42, height: 42, objectFit: "contain" }} />
+        <Img
+          src={staticFile("images/devtrine-logo-removebg.png")}
+          style={{ width: 42, height: 42, objectFit: "contain" }}
+        />
       </div>
     </AbsoluteFill>
   );

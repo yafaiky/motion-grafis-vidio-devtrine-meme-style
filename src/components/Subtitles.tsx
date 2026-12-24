@@ -14,9 +14,14 @@ export type CaptionCue = {
 /**
  * Borderless Editorial Floating Subtitles in Devtrine Cyan + Pitch Black.
  */
-export const Subtitles: React.FC<{ cues: CaptionCue[]; tone?: "light" | "dark" }> = ({
+export const Subtitles: React.FC<{
+  cues: CaptionCue[];
+  tone?: "light" | "dark";
+  accentColor?: string;
+}> = ({
   cues,
   tone = "dark",
+  accentColor,
 }) => {
   const frame = useCurrentFrame();
   const cue = cues.find((c) => frame >= c.from && frame < c.to);
@@ -32,6 +37,7 @@ export const Subtitles: React.FC<{ cues: CaptionCue[]; tone?: "light" | "dark" }
   );
 
   const isLight = tone === "light";
+  const resolvedAccent = accentColor ?? (isLight ? C.gBlue : C.gBlueLight);
 
   return (
     <div
@@ -70,12 +76,12 @@ export const Subtitles: React.FC<{ cues: CaptionCue[]; tone?: "light" | "dark" }
 
           const color = isLight
             ? isHi
-              ? C.cyanDeep
+              ? resolvedAccent
               : isCurrent
                 ? "#0B0B0B"
                 : "#1E2226"
             : isHi
-              ? C.cyanLight
+              ? resolvedAccent
               : isCurrent
                 ? "#FFFFFF"
                 : "rgba(247, 248, 249, 0.88)";
@@ -89,7 +95,7 @@ export const Subtitles: React.FC<{ cues: CaptionCue[]; tone?: "light" | "dark" }
                 fontFamily: FONT.sans,
                 fontWeight: isHi || isCurrent ? 800 : 500,
                 color,
-                opacity: frame >= cue.from + i * 1.1 ? 1 : 0.4,
+                opacity: frame >= cue.from + i * 0.55 ? 1 : 0.55,
                 transform: wordSettled
                   ? isCurrent
                     ? "translateY(-2px)"

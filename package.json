@@ -2,14 +2,14 @@
   "name": "devtrine-history-of-programming",
   "version": "1.0.0",
   "private": true,
-  "description": "Devtrine Studio — Top 5 GitHub Repositories of 2026 (Remotion + React + TypeScript)",
+  "description": "Devtrine Studio — Google Down 2,5 Jam (21 Desember 2026) (Remotion + React + TypeScript)",
   "scripts": {
     "dev": "remotion studio",
     "audio": "node scripts/generate-audio.mjs",
     "vo": "node scripts/sync-vo.mjs",
     "build": "tsc --noEmit && remotion bundle --out-dir=build",
-    "render": "remotion render DevtrineGithub2026Recap out/devtrine-github-2026-recap.mp4",
-    "still": "remotion still DevtrineGithub2026Recap out/preview.png --frame=120"
+    "render": "remotion render DevtrineGoogleDown2026 out/devtrine-google-down-2026.mp4",
+    "still": "remotion still DevtrineGoogleDown2026 out/preview.png --frame=165"
   },
   "dependencies": {
     "@remotion/cli": "4.0.542",

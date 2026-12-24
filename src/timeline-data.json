@@ -1,14 +1,15 @@
 {
   "fps": 30,
   "scenes": [
-    { "id": "recapHook", "title": "Scene 01 — GitHub 2026 Recap Hook", "duration": 276 },
-    { "id": "aiTakeover", "title": "Scene 02 — AI Mengambil Alih Programming", "duration": 203 },
-    { "id": "repo5CcSwitch", "title": "Scene 03 — #5 CC Switch", "duration": 456 },
-    { "id": "repo4Omarchy", "title": "Scene 04 — #4 Omarchy", "duration": 412 },
-    { "id": "repo3LlamaCpp", "title": "Scene 05 — #3 llama.cpp", "duration": 276 },
-    { "id": "repo2Vllm", "title": "Scene 06 — #2 vLLM", "duration": 331 },
-    { "id": "repo1OpenClaw", "title": "Scene 07 — #1 OpenClaw", "duration": 432 },
-    { "id": "recapSummary", "title": "Scene 08 — Top 5 Recap & CTA", "duration": 187 },
-    { "id": "devtrineOutro", "title": "Scene 09 — Follow Devtrine Studio", "duration": 112 }
+    { "id": "hookError", "title": "Scene 01 — Semua Google Error Hook", "duration": 229 },
+    { "id": "incidentDate", "title": "Scene 02 — Senin 21 Des 2026 Indonesia", "duration": 232 },
+    { "id": "affectedServices", "title": "Scene 03 — Layanan Terdampak", "duration": 204 },
+    { "id": "downdetectorSpike", "title": "Scene 04 — Lonjakan Downdetector 1.098", "duration": 366 },
+    { "id": "comedyPunchline", "title": "Scene 05 — Google Butuh Solusi", "duration": 165 },
+    { "id": "investigationKomdigi", "title": "Scene 06 — Penyebab & Komdigi", "duration": 296 },
+    { "id": "technicalFactors", "title": "Scene 07 — DNS, Routing & Infrastruktur", "duration": 349 },
+    { "id": "recoveryTimeline", "title": "Scene 08 — Pemulihan 17.20 - 18.00 WIB", "duration": 325 },
+    { "id": "ecosystemReflection", "title": "Scene 09 — 2,5 Jam & 1 Ekosistem", "duration": 368 },
+    { "id": "devtrineOutro", "title": "Scene 10 — Follow Devtrine Studio", "duration": 176 }
   ]
 }

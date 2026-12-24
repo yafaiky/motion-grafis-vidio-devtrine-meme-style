@@ -6,6 +6,8 @@ export type BgVariant =
   | "editorialLight"
   | "editorialStone"
   | "editorialDark"
+  | "studioLight"
+  | "studioGreen"
   | "voxPaper"
   | "dotMatrix"
   | "luaNight"
@@ -48,9 +50,14 @@ const EditorialBarcode: React.FC<{ color: string; opacity: number }> = ({ color,
   </svg>
 );
 
-const MicroGrid: React.FC<{ isDark: boolean; frame: number; drift: number }> = ({ isDark, frame, drift }) => {
-  const stroke = isDark ? "rgba(12, 192, 223, 0.11)" : "rgba(11, 11, 11, 0.08)";
-  const dot = isDark ? "rgba(94, 225, 230, 0.34)" : "rgba(8, 145, 178, 0.28)";
+const MicroGrid: React.FC<{ isDark: boolean; frame: number; drift: number; accentColor?: string }> = ({
+  isDark,
+  frame,
+  drift,
+  accentColor,
+}) => {
+  const stroke = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(15, 23, 42, 0.055)";
+  const dot = accentColor ?? (isDark ? "rgba(138, 180, 248, 0.36)" : "rgba(66, 133, 244, 0.28)");
   const size = 560;
   const step = 112;
   const lines = [0, 1, 2, 3, 4, 5];
@@ -95,13 +102,15 @@ export const Background: React.FC<{
   watermark?: string;
   codeLabel?: string;
   showGrid?: boolean;
+  accentColor?: string;
   children?: React.ReactNode;
 }> = ({
-  variant = "editorialLight",
+  variant = "studioLight",
   drift = 1,
   watermark,
   codeLabel = "DEVTRINE / 2026",
   showGrid = true,
+  accentColor = C.gBlue,
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -114,11 +123,18 @@ export const Background: React.FC<{
     variant === "dark";
 
   const isStone = variant === "editorialStone" || variant === "dotMatrix";
+  const isStudio = variant === "studioLight" || variant === "studioGreen";
 
-  const bgColor = isDark ? C.obsidian : isStone ? C.paperStone : C.paperLight;
+  const bgColor = isDark
+    ? C.studioDark
+    : isStudio
+      ? C.studioBg
+      : isStone
+        ? C.paperStone
+        : C.paperLight;
   const ink = isDark ? C.inkDark : C.inkLight;
-  const hairline = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(11, 11, 11, 0.14)";
-  const cyanTick = isDark ? "rgba(12, 192, 223, 0.55)" : "rgba(8, 145, 178, 0.45)";
+  const hairline = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(15, 23, 42, 0.12)";
+  const tickColor = accentColor;
   const watermarkShiftY = Math.sin(frame * 0.022 * drift) * 18;
   const watermarkShiftX = Math.cos(frame * 0.017 * drift) * 14;
   const sweepPos = ((frame * 1.4) % 160) - 30;
@@ -126,14 +142,17 @@ export const Background: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgColor }}>
-      {/* Soft Devtrine Cyan Studio Halo */}
+      {/* Soft Studio / Accent Radial Halo */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: isDark
-            ? "radial-gradient(circle at 50% 42%, rgba(12, 192, 223, 0.10) 0%, rgba(12, 192, 223, 0.02) 45%, rgba(0,0,0,0) 72%)"
-            : "radial-gradient(circle at 50% 44%, rgba(12, 192, 223, 0.06) 0%, rgba(255,255,255,0.4) 45%, rgba(0,0,0,0.05) 100%)",
+          background:
+            variant === "studioGreen"
+              ? "radial-gradient(circle at 50% 42%, rgba(52, 168, 83, 0.11) 0%, rgba(255,255,255,0.5) 42%, rgba(15,23,42,0.05) 100%)"
+              : isDark
+                ? `radial-gradient(circle at 50% 42%, ${accentColor}1f 0%, ${accentColor}06 45%, rgba(0,0,0,0) 74%)`
+                : `radial-gradient(circle at 50% 42%, rgba(255,255,255,0.92) 0%, ${accentColor}0a 48%, rgba(15,23,42,0.055) 100%)`,
           pointerEvents: "none",
           zIndex: 0,
         }}
@@ -144,16 +163,21 @@ export const Background: React.FC<{
         style={{
           position: "absolute",
           inset: 0,
-          background: isDark
-            ? `linear-gradient(125deg, transparent ${sweepPos}%, rgba(12, 192, 223, 0.045) ${sweepPos + 14}%, transparent ${sweepPos + 28}%)`
-            : `linear-gradient(125deg, transparent ${sweepPos}%, rgba(12, 192, 223, 0.04) ${sweepPos + 14}%, transparent ${sweepPos + 28}%)`,
+          background: `linear-gradient(125deg, transparent ${sweepPos}%, ${accentColor}0d ${sweepPos + 14}%, transparent ${sweepPos + 28}%)`,
           pointerEvents: "none",
           zIndex: 0,
         }}
       />
 
       {/* Centered Animated 5x5 Hairline Micro-Grid */}
-      {showGrid && <MicroGrid isDark={isDark} frame={frame} drift={drift} />}
+      {showGrid && (
+        <MicroGrid
+          isDark={isDark}
+          frame={frame}
+          drift={drift}
+          accentColor={`${accentColor}${isDark ? "55" : "45"}`}
+        />
+      )}
 
       {/* Oversized Ghost Watermark */}
       {watermark && (
@@ -161,15 +185,15 @@ export const Background: React.FC<{
           style={{
             position: "absolute",
             left: "50%",
-            top: "50%",
+            top: "30%",
             transform: `translate(calc(-50% + ${watermarkShiftX.toFixed(1)}px), calc(-50% + ${watermarkShiftY.toFixed(1)}px))`,
             fontFamily: FONT.sans,
             fontWeight: 900,
-            fontSize: watermark.length > 4 ? 230 : 350,
+            fontSize: watermark.length > 4 ? 210 : 310,
             letterSpacing: "-0.06em",
             lineHeight: 0.9,
             color: ink,
-            opacity: isDark ? 0.05 : 0.045,
+            opacity: isDark ? 0.036 : 0.025,
             whiteSpace: "nowrap",
             textTransform: "uppercase",
             pointerEvents: "none",
@@ -190,8 +214,8 @@ export const Background: React.FC<{
         <path d="M 44,86 L 44,54 L 76,54" fill="none" stroke={hairline} strokeWidth={1} />
         <path d="M 44,1786 L 44,1818 L 76,1818" fill="none" stroke={hairline} strokeWidth={1} />
         <path d="M 1036,1786 L 1036,1818 L 1004,1818" fill="none" stroke={hairline} strokeWidth={1} />
-        <line x1={44} y1={960 + tickSlide} x2={64} y2={960 + tickSlide} stroke={cyanTick} strokeWidth={1.5} />
-        <line x1={1016} y1={960 - tickSlide} x2={1036} y2={960 - tickSlide} stroke={cyanTick} strokeWidth={1.5} />
+        <line x1={44} y1={960 + tickSlide} x2={64} y2={960 + tickSlide} stroke={tickColor} strokeWidth={2} opacity={0.65} />
+        <line x1={1016} y1={960 - tickSlide} x2={1036} y2={960 - tickSlide} stroke={tickColor} strokeWidth={2} opacity={0.65} />
       </svg>
 
       {/* Top-Center Editorial Barcode */}
@@ -247,7 +271,7 @@ export const Background: React.FC<{
           zIndex: 4,
         }}
       >
-        ◄ 26 · INDEX
+        ◄ 21 DES · 26
       </div>
 
       {/* Bottom Registration Strip */}
@@ -270,7 +294,7 @@ export const Background: React.FC<{
           zIndex: 4,
         }}
       >
-        <span>ARCH / GH-26</span>
+        <span>ARCH / G-DOWN · 26</span>
         <span>HD · 4K · 30FPS</span>
       </div>
 

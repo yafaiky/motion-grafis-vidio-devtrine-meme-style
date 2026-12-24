@@ -41,6 +41,26 @@ export const C = {
   // Dedicated alert color (only for disconnect / thermal warm start)
   alert: "#EF4444",
 
+  // Google Brand Theme Tokens
+  gBlue: "#4285F4",
+  gBlueSoft: "rgba(66, 133, 244, 0.14)",
+  gBlueLight: "#8AB4F8",
+  gRed: "#EA4335",
+  gRedSoft: "rgba(234, 67, 53, 0.14)",
+  gRedLight: "#F28B82",
+  gYellow: "#FBBC05",
+  gYellowSoft: "rgba(251, 188, 5, 0.18)",
+  gYellowDark: "#E37400",
+  gGreen: "#34A853",
+  gGreenSoft: "rgba(52, 168, 83, 0.15)",
+  gGreenLight: "#81C995",
+  geminiStart: "#4285F4",
+  geminiMid: "#9B72CB",
+  geminiEnd: "#D96570",
+  studioBg: "#F5F6F8",
+  studioDark: "#0F1115",
+  studioSurface: "#171A21",
+
   // Aliases mapped cleanly to Devtrine Cyan + Pitch Black
   crimson: "#0CC0DF",
   crimsonBright: "#5EE1E6",
